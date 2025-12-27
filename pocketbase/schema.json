@@ -1,0 +1,103 @@
+{
+  "collections": [
+    {
+      "name": "projects",
+      "type": "base",
+      "fields": [
+        {
+          "name": "owner",
+          "type": "relation",
+          "required": true,
+          "options": {
+            "collection": "_pb_users_auth_",
+            "maxSelect": 1
+          }
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "template_type",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "settings",
+          "type": "json",
+          "required": false
+        }
+      ],
+      "indexes": [
+        "CREATE INDEX idx_projects_owner ON projects (owner)"
+      ]
+    },
+    {
+      "name": "files",
+      "type": "base",
+      "fields": [
+        {
+          "name": "project_id",
+          "type": "relation",
+          "required": true,
+          "options": {
+            "collection": "projects",
+            "maxSelect": 1,
+            "cascadeDelete": true
+          }
+        },
+        {
+          "name": "path",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "content",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "version",
+          "type": "number",
+          "required": true,
+          "options": {
+            "min": 1
+          }
+        }
+      ],
+      "indexes": [
+        "CREATE UNIQUE INDEX idx_files_project_path ON files (project_id, path)"
+      ]
+    },
+    {
+      "name": "history",
+      "type": "base",
+      "fields": [
+        {
+          "name": "project_id",
+          "type": "relation",
+          "required": true,
+          "options": {
+            "collection": "projects",
+            "maxSelect": 1,
+            "cascadeDelete": true
+          }
+        },
+        {
+          "name": "label",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "files",
+          "type": "json",
+          "required": true
+        }
+      ],
+      "indexes": [
+        "CREATE INDEX idx_history_project ON history (project_id)"
+      ]
+    }
+  ]
+}
